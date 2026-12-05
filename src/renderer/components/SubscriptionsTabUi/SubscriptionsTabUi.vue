@@ -112,6 +112,10 @@ const props = defineProps({
     type: Number,
     default: 100
   },
+  filterQuery: {
+    type: String,
+    default: ''
+  },
   lastRefreshTimestamp: {
     type: String,
     required: true
@@ -194,6 +198,14 @@ const filteredVideoList = computed(() => {
       }
 
       return false
+    })
+  }
+
+  const filterQuery = props.filterQuery.trim().toLowerCase()
+
+  if (filterQuery !== '') {
+    videoList = videoList.filter((video) => {
+      return (video.title ?? '').toLowerCase().includes(filterQuery)
     })
   }
 

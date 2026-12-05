@@ -1,13 +1,26 @@
 <template>
   <div>
     <FtCard class="card">
-      <h2>
-        <FontAwesomeIcon
-          :icon="['fas', 'rss']"
-          class="subscriptionIcon"
+      <div class="titleRow">
+        <h2>
+          <FontAwesomeIcon
+            :icon="['fas', 'rss']"
+            class="subscriptionIcon"
+          />
+          {{ $t("Subscriptions.Subscriptions") }}
+        </h2>
+        <FtInput
+          v-if="currentTab === 'videos' || currentTab === 'live'"
+          class="filterInput"
+          :placeholder="$t('Subscriptions.Search bar placeholder')"
+          :value="filterQuery"
+          :show-clear-text-button="true"
+          :show-action-button="false"
+          :maxlength="255"
+          @input="handleFilterQueryChange"
+          @clear="handleFilterQueryChange('')"
         />
-        {{ $t("Subscriptions.Subscriptions") }}
-      </h2>
+      </div>
       <FtFlexBox
         class="tabs"
         role="tablist"
@@ -98,6 +111,7 @@
         v-if="currentTab === 'videos'"
         id="subscriptionsPanel"
         role="tabpanel"
+        :filter-query="filterQuery"
       />
       <SubscriptionsShorts
         v-else-if="currentTab === 'shorts'"
@@ -108,6 +122,7 @@
         v-else-if="currentTab === 'live'"
         id="subscriptionsPanel"
         role="tabpanel"
+        :filter-query="filterQuery"
       />
       <SubscriptionsPosts
         v-else-if="currentTab === 'community'"
@@ -130,6 +145,7 @@ import { computed, ref, useTemplateRef, watch } from 'vue'
 
 import FtCard from '../../components/ft-card/ft-card.vue'
 import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
+import FtInput from '../../components/FtInput/FtInput.vue'
 import SubscriptionsVideos from '../../components/SubscriptionsVideos.vue'
 import SubscriptionsLive from '../../components/SubscriptionsLive.vue'
 import SubscriptionsShorts from '../../components/SubscriptionsShorts.vue'
@@ -157,10 +173,22 @@ const hideSubscriptionsCommunity = computed(() => {
   return store.getters.getHideSubscriptionsCommunity
 })
 
+/** @type {import('vue').Ref<string>} */
+const filterQuery = ref('')
+
+/**
+ * @param {string} query
+ */
+function handleFilterQueryChange(query) {
+  filterQuery.value = query
+}
+
 /** @type {import('vue').Ref<'videos' | 'shorts' | 'live' | 'community' | null>} */
 const currentTab = ref('videos')
 
 watch(currentTab, (value) => {
+  filterQuery.value = ''
+
   if (value !== null) {
   // Save last used tab, restore when view mounted again
     sessionStorage.setItem('Subscriptions/currentTab', value)

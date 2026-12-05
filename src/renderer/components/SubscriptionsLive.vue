@@ -5,6 +5,7 @@
     :error-channels="errorChannels"
     :attempted-fetch="attemptedFetch"
     :last-refresh-timestamp="lastLiveRefreshTimestamp"
+    :filter-query="filterQuery"
     :title="t('Global.Live')"
     @refresh="loadVideosForSubscriptionsFromRemote"
   />
@@ -29,6 +30,13 @@ import { getLocalChannelLiveStreams } from '../helpers/api/local'
 import { parseYouTubeRSSFeed, updateVideoListAfterProcessing } from '../helpers/subscriptions'
 
 const { t } = useI18n()
+
+defineProps({
+  filterQuery: {
+    type: String,
+    default: ''
+  }
+})
 
 const isLoading = ref(true)
 const videoList = shallowRef([])
