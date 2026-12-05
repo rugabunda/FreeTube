@@ -8,6 +8,18 @@
   color: var(--tertiary-text-color);
 }
 
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.filterInput {
+  margin-inline-start: auto;
+  min-inline-size: 10rem;
+  max-inline-size: 22rem;
+}
+
 .tabs {
   inline-size: 100%;
   margin-block: -3px 10px;

@@ -101,6 +101,7 @@ Subscriptions:
   Disabled Automatic Fetching: You have disabled automatic subscription fetching. Refresh subscriptions to see them here.
   Empty Channels: Your subscribed channels currently do not have any videos.
   Subscriptions Tabs: Subscriptions tabs
+  Search bar placeholder: Filter by video name
   All Subscription Tabs Hidden: All subscription tabs are hidden. To see content here, please unhide some tabs in the ‘{subsection}’ section in ‘{settingsSection}’.
   Empty Posts: Your subscribed channels currently do not have any posts.
   Load More Posts: Load more posts
