@@ -40,7 +40,6 @@ Global:
     Channel Count: 1 kanal | {count} kanaler
     Like Count: 1 gillamarkering | {count} gillamarkeringar
     Comment Count: 1 kommentar | {count} kommentarer
-    Replies Remaining: "{' '}(1 kvar) | {' '}({count} kvar)"
 Version {versionNumber} is now available!  Click for more details: 'Version {versionNumber} är nu tillgänglig! Klicka för mer information'
 Download From Site: 'Ladda ned från webbplatsen'
 
@@ -91,6 +90,7 @@ Search Filters:
     VR180: VR180
     Features: Funktioner
   Clear Filters: Rensa filter
+  No results found: Inga resultat hittades. Prova med andra sökord eller justera sökfilter
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Prenumerationer'
@@ -520,6 +520,7 @@ Settings:
     Setting object has insufficient data, skipping item: Inställningsposten saknar nödvändiga uppgifter och hoppas över
     Unknown setting key: 'Okänd inställningsnyckel: {key}'
     Non-transferable setting key: 'Inställningsnyckel som inte kan överföras: {key}'
+    Playlists have been successfully imported: 1/{total} spellista har importerats framgångsrikt | {count}/{total} spellistor har importerats framgångsrikt
   Distraction Free Settings:
     Hide Live Chat: Dölj livechatt
     Hide Popular Videos: Dölj populära videor
@@ -979,6 +980,7 @@ Comments:
   View {replyCount} replies from {channelName} and others: Visa {replyCount} svar från {channelName} och andra
   Loading replies: Läser in svar…
   Comments are turned off: Kommentarerna är avstängda
+  Show Replies: Visa svar
 Up Next: 'Kommer härnäst'
 
 # Toast Messages

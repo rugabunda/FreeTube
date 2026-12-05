@@ -40,7 +40,6 @@ Global:
     Watching Count: 1 izliyor | {count} izliyor
     Like Count: 1 beğenme | {count} beğenme
     Comment Count: 1 yorum | {count} yorum
-    Replies Remaining: "{' '}(1 kaldı) | {' '}({count} kaldı)"
 Version {versionNumber} is now available!  Click for more details: '{versionNumber} sürümü çıktı!  Daha fazla ayrıntı için tıklayın'
 Download From Site: 'Siteden indir'
 
@@ -91,6 +90,7 @@ Search Filters:
     Location: Konum
     VR180: VR180
   Clear Filters: Süzgeci Temizle
+  No results found: Sonuç bulunamadı. Farklı anahtar kelimeler deneyin veya arama filtrelerini değiştirin
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Abonelikler'
@@ -520,6 +520,7 @@ Settings:
     Setting object has insufficient data, skipping item: Ayar nesnesinde yeterli veri yok, öge atlanıyor
     Unknown setting key: 'Bilinmeyen ayar anahtarı: {key}'
     Non-transferable setting key: 'Aktarılamayan ayar anahtarı: {key}'
+    Playlists have been successfully imported: 1/{total} oynatma listesi başarıyla içe aktarıldı | {count}/{total} oynatma listesi başarıyla içe aktarıldı
   Distraction Free Settings:
     Hide Live Chat: Canlı Sohbeti Gizle
     Hide Popular Videos: Popüler Videoları Gizle
@@ -571,6 +572,7 @@ Settings:
     Add: Ekle
     Remove: Kaldır
     Hide Channel Shows: Kanalın "Programlar" sekmesini gizle
+    More Items Count: +{count} daha…
   The app needs to restart for changes to take effect. Restart and apply change?: Değişikliklerin etkili olması için uygulamanın yeniden başlatılması gerekiyor. Yeniden başlatılsın ve değişiklikler uygulansın mı?
   Proxy Settings:
     Error getting network information. Is your proxy configured properly?: Ağ bilgileri alınırken hata oluştu. Vekil sunucunuz doğru yapılandırıldı mı?
@@ -982,6 +984,7 @@ Comments:
   Loading replies: Yanıtlar yükleniyor...
   Hide Replies: Yanıtı gizle | Yanıtları gizle
   Comments are turned off: Yorumlar kapalı
+  Show Replies: Yanıtları göster
 Up Next: 'Sonraki'
 
 # Toast Messages
